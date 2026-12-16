@@ -15,6 +15,7 @@ const RENDER_HEIGHT = 1080;
 const APP_VERSION = "1.1";
 const SLIDE_CACHE_VERSION = 1;
 const THEME_STORAGE_KEY = "pdf-webslides:theme";
+const PDF_NOTICE_STORAGE_KEY = "pdf-webslides:pdf-notice-seen";
 const FULLSCREEN_BUTTON_IDLE = 2000;
 const NEXT_SLIDE_MIN_HEIGHT_RATIO = 0.3;
 const NEXT_SLIDE_MIN_HEIGHT = 80;
@@ -118,6 +119,7 @@ const els = {
   loadingLabel: document.getElementById("loading-label"),
   loadingBarFill: document.getElementById("loading-bar-fill"),
   loadingDetail: document.getElementById("loading-detail"),
+  pdfNotice: document.getElementById("pdf-notice"),
 };
 
 init().catch((error) => {
@@ -242,6 +244,11 @@ async function onFilePicked(event) {
     return;
   }
 
+  if (!(await confirmPdfNotice())) {
+    event.target.value = "";
+    return;
+  }
+
   const arrayBuffer = await file.arrayBuffer();
   const sessionId = createSessionId();
   await saveSessionPdf(sessionId, arrayBuffer, file.name);
@@ -253,6 +260,42 @@ async function onFilePicked(event) {
   }
   if (event.target !== els.pdfInputHero) {
     els.pdfInputHero.value = "";
+  }
+}
+
+// Shown before the first PDF is stored or rendered; resolves false if the user cancels.
+function confirmPdfNotice() {
+  if (pdfNoticeSeen()) {
+    return Promise.resolve(true);
+  }
+
+  return new Promise((resolve) => {
+    els.pdfNotice.addEventListener("close", () => {
+      // Escape closes the dialog without a return value, which counts as cancel.
+      const accepted = els.pdfNotice.returnValue === "continue";
+      if (accepted) {
+        markPdfNoticeSeen();
+      }
+      resolve(accepted);
+    }, { once: true });
+    els.pdfNotice.returnValue = "";
+    els.pdfNotice.showModal();
+  });
+}
+
+function pdfNoticeSeen() {
+  try {
+    return window.localStorage.getItem(PDF_NOTICE_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markPdfNoticeSeen() {
+  try {
+    window.localStorage.setItem(PDF_NOTICE_STORAGE_KEY, "1");
+  } catch {
+    // Storage may be unavailable (e.g. private mode); the notice then shows again next time.
   }
 }
 
@@ -898,6 +941,10 @@ function updateControlStates() {
 }
 
 function onKeyDown(event) {
+  if (els.pdfNotice.open) {
+    return;
+  }
+
   if (!state.slides.length) {
     if (!state.audience && event.key.toLowerCase() === "o") {
       els.pdfInput.click();

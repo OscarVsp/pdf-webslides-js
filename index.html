@@ -213,6 +213,31 @@
     </main>
   </div>
 
+  <dialog id="pdf-notice" class="pdf-notice" aria-labelledby="pdf-notice-title">
+    <form method="dialog">
+      <h2 id="pdf-notice-title">Before you open a PDF</h2>
+      <ul>
+        <li>
+          Videos linked in a PDF load from their server, which then sees your IP
+          (<a href="https://en.wikipedia.org/wiki/Web_beacon" target="_blank" rel="noopener noreferrer">why</a>).
+          Only open PDFs you trust.
+        </li>
+        <li>
+          Opened PDFs stay saved in this browser
+          (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria" target="_blank" rel="noopener noreferrer">details</a>).
+          On a shared computer, clear the site data afterwards
+          (<a href="https://support.google.com/chrome/answer/2392709" target="_blank" rel="noopener noreferrer">Chrome</a>,
+          <a href="https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox" target="_blank" rel="noopener noreferrer">Firefox</a>).
+        </li>
+      </ul>
+      <p class="pdf-notice-once">Shown only once.</p>
+      <div class="pdf-notice-actions">
+        <button type="submit" value="cancel">Cancel</button>
+        <button type="submit" value="continue" class="active" autofocus>Open PDF</button>
+      </div>
+    </form>
+  </dialog>
+
   <script type="module" src="app.js"></script>
 </body>
 </html>

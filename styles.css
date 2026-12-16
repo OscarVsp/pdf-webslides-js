@@ -180,6 +180,55 @@ button.active {
   color: #fff;
 }
 
+.pdf-notice {
+  width: min(560px, calc(100% - 2rem));
+  padding: 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.pdf-notice::backdrop {
+  background: var(--overlay);
+}
+
+.pdf-notice h2 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.pdf-notice ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.45;
+}
+
+.pdf-notice li + li {
+  margin-top: 0.6rem;
+}
+
+.pdf-notice a {
+  color: var(--link);
+}
+
+.pdf-notice p {
+  margin: 0;
+}
+
+.pdf-notice .pdf-notice-once {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pdf-notice-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
 .file-picker {
   position: relative;
   display: inline-flex;
