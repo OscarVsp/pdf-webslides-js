@@ -18,6 +18,12 @@ docker compose up -d
 
 The app is then served at http://localhost:8080.
 
+A GitHub workflow also builds the image (`linux/amd64` and `linux/arm64`) and publishes it to the GitHub Container Registry: `latest` on every push to `master`, and the tag name for every release tag (e.g. `1.1`). To run it without building:
+
+```sh
+docker run -d -p 8080:80 ghcr.io/oscarvsp/pdf-webslides-js:latest
+```
+
 ### Offline use
 
 When served over HTTPS (or from `localhost`), the app caches itself on the first visit and then works fully offline at the same address. Chromium-based browsers and Safari can also install it as a standalone app. Over plain HTTP the app still works, just without offline support.
